@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:regex_pattern_text_field/regex_pattern_text_field.dart';
 
 void main() {
@@ -27,8 +27,7 @@ class RegexPatternDemoPage extends StatefulWidget {
 }
 
 class _RegexPatternDemoPageState extends State<RegexPatternDemoPage> {
-  final RegexPatternTextEditingController _controller =
-      RegexPatternTextEditingController();
+  late final RegexPatternTextEditingController _controller;
 
   bool _useDefaultPatterns = true;
   String _lastEvent = 'Type something to see matches.';
@@ -75,9 +74,13 @@ class _RegexPatternDemoPageState extends State<RegexPatternDemoPage> {
   @override
   void initState() {
     super.initState();
+    _controller = RegexPatternTextEditingController(
+      text: 'Try: #flutter @user user@mail.com https://flutter.dev %token',
+      regexPatternStyles: _customStyles,
+      defaultRegexPatternStyles: _useDefaultPatterns,
+    );
     _controller.addListener(_syncMatchesFromController);
-    _controller.text =
-        'Try: #flutter @user user@mail.com https://flutter.dev %token';
+    _matches = _controller.regexPatternMatchedList;
   }
 
   @override
@@ -89,6 +92,9 @@ class _RegexPatternDemoPageState extends State<RegexPatternDemoPage> {
   }
 
   void _syncMatchesFromController() {
+    if (!mounted) {
+      return;
+    }
     setState(() {
       _matches = _controller.regexPatternMatchedList;
     });
@@ -102,8 +108,9 @@ class _RegexPatternDemoPageState extends State<RegexPatternDemoPage> {
           : 'Default patterns disabled.';
     });
 
-    _controller.setRegexPatternStyle(_customStyles, _useDefaultPatterns);
-    _syncMatchesFromController();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _syncMatchesFromController();
+    });
   }
 
   void _insertSampleText() {

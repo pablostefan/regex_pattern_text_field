@@ -4,6 +4,14 @@ include: package:flutter_lints/flutter.yaml
 # https://dart.dev/guides/language/analysis-options
 
 analyzer:
+  exclude:
+    - build/**
+    - android/**
+    - ios/**
+    - web/**
+    - windows/**
+    - macos/**
+    - linux/**
   language:
     strict-casts: true
     strict-inference: true
@@ -12,3 +20,4 @@ analyzer:
 linter:
   rules:
     avoid_dynamic_calls: true
+    public_member_api_docs: true

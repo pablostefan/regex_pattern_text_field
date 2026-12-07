@@ -1,3 +1,29 @@
+## [2.0.0] - 2026-12-06
+### Breaking Changes
+- Migrated from deprecated `package:flutter/material.dart` to standalone `package:material_ui/material_ui.dart` (required for Flutter 3.50+ and clean static analysis). Projects still importing `package:flutter/material.dart` should stay on `regex_pattern_text_field: ^1.1.0`.
+- Raised minimum SDK constraints to Dart `^3.12.0` and Flutter `>=3.44.0` (verified on Flutter `3.50.0` / Dart `3.14.0`).
+- Enforced per-rule `caseSensitive`, `multiLine`, `dotAll`, and `unicode` flags in `RegexPatternTextEditingController` instead of flattening all patterns into a single `caseSensitive: false, multiLine: true` `RegExp`.
+- `RegexPatternTextEditingController.value=` now updates `super.value` before dispatching callbacks and emits `onMatch` with accurate full-text `start`/`end` offsets rather than whitespace-token-relative indices.
+- Updated `RegexPatternTextField.decoration`, `autocorrect`, `selectionHeightStyle`, and `selectionWidthStyle` nullability to match `material_ui`'s `TextField`.
+
+### Added
+- `dotAll`, `unicode`, `toRegExp()`, `copyWith()`, value equality (`==`/`hashCode`), `toString()`, and `@immutable` on `RegexPatternTextStyle<T>`.
+- `copyWith()`, value equality (`==`/`hashCode`), `toString()`, and `@immutable` on `RegexPatternMatched<T>`.
+- Optional `text`/`value`, `regexPatternStyles`, `defaultRegexPatternStyles`, `onMatch`, and `onNonMatch` parameters on `RegexPatternTextEditingController()` and `RegexPatternTextEditingController.fromValue()`, plus read-only getters and `notify` option on `setRegexPatternStyle`.
+- Forwarded new `TextField` parameters on `RegexPatternTextField`: `selectAllOnFocus`, `onTapUpOutside`, `enableInlinePrediction`, and `hintLocales`.
+- Complete dartdoc documentation across all public APIs (`public_member_api_docs`), `pubspec.yaml` `topics`, and expanded root + example test suites.
+
+### Fixed
+- Replaced broken `RegexPatternHelper.email` pattern so email addresses match accurately across end-of-string TLDs and punctuation boundaries without capturing spaces or `@mentions`.
+- Fixed `_RegexPatternTextFieldState` lifecycle handling (`dispose` and `didUpdateWidget` for dynamic styles, callbacks, and controller swaps).
+- Fixed `RegexPatternTextEditingController.buildTextSpan` to honor `withComposing` IME underlines and combine decorations safely.
+- Removed accidental generated platform folders (`android/`, `ios/`, `linux/`, `macos/`, `windows/`) from the package root and modernized `example/android` and `example/web`.
+
+### Migration Guide (1.x -> 2.0.0)
+1. Ensure your app is on Flutter `>=3.44.0` (recommended `3.50.0+`) and uses `package:material_ui/material_ui.dart` (`flutter pub add material_ui` and `dart fix --apply --code=migrate_design_widgets`).
+2. Update `regex_pattern_text_field: ^2.0.0` in `pubspec.yaml`.
+3. If you relied on `caseSensitive: true` or `multiLine: false` rules previously being overridden by the combined pattern, note that each rule now honors its declared flags.
+
 ## [1.1.0] - 2026-04-05
 ### Added
 - Typed public model support via generics:

@@ -26,6 +26,9 @@ jobs:
       - name: Install dependencies (root)
         run: flutter pub get
 
+      - name: Check formatting
+        run: dart format --output=none --set-exit-if-changed .
+
       - name: Analyze package
         run: flutter analyze
 
@@ -38,4 +41,8 @@ jobs:
 
       - name: Analyze example
         run: flutter analyze
+        working-directory: example
+
+      - name: Run example tests
+        run: flutter test
         working-directory: example

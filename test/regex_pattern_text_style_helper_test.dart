@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:regex_pattern_text_field/helpers/regex_pattern_text_style_helper.dart';
 import 'package:regex_pattern_text_field/helpers/regex_pattern_type.dart';
 import 'package:regex_pattern_text_field/models/regex_pattern_text_style.dart';
@@ -101,7 +101,73 @@ void main() {
     );
 
     test(
-      'GIVEN default style list WHEN loaded THEN includes all enum pattern types',
+      'GIVEN empty regexPattern rule WHEN finding matching style THEN empty pattern is skipped',
+      () {
+        // Given
+        const styles = [
+          RegexPatternTextStyle<String>(
+            type: 'empty',
+            regexPattern: '',
+            textStyle: TextStyle(color: Colors.grey),
+          ),
+          RegexPatternTextStyle<String>(
+            type: 'word',
+            regexPattern: r'hello',
+            textStyle: TextStyle(color: Colors.green),
+          ),
+        ];
+
+        // When
+        final result = RegexPatternTextStyleHelper.findMatchingTextStyle(
+          'hello',
+          styles,
+        );
+
+        // Then
+        expect(result?.type, 'word');
+        expect(styles.first.matches('hello'), isFalse);
+      },
+    );
+
+    test(
+      'GIVEN dotAll and unicode flags WHEN finding matching style THEN flags are respected',
+      () {
+        // Given
+        const styles = [
+          RegexPatternTextStyle<String>(
+            type: 'dotAll',
+            regexPattern: r'^a.b$',
+            textStyle: TextStyle(color: Colors.indigo),
+            dotAll: true,
+          ),
+          RegexPatternTextStyle<String>(
+            type: 'unicode',
+            regexPattern: r'^\p{L}+$',
+            textStyle: TextStyle(color: Colors.amber),
+            unicode: true,
+          ),
+        ];
+
+        // When & Then
+        expect(
+          RegexPatternTextStyleHelper.findMatchingTextStyle(
+            'a\nb',
+            styles,
+          )?.type,
+          'dotAll',
+        );
+        expect(
+          RegexPatternTextStyleHelper.findMatchingTextStyle(
+            'ação',
+            styles,
+          )?.type,
+          'unicode',
+        );
+      },
+    );
+
+    test(
+      'GIVEN default style list WHEN loaded THEN includes all enum pattern types and is unmodifiable',
       () {
         // Given
         final expectedCount = RegexPatternType.values.length;
@@ -115,6 +181,7 @@ void main() {
         for (final type in RegexPatternType.values) {
           expect(defaultStyles.any((style) => style.type == type), isTrue);
         }
+        expect(() => defaultStyles.clear(), throwsUnsupportedError);
       },
     );
   });
