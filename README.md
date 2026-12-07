@@ -1,52 +1,44 @@
 <div align="center">
 
-# Regex Pattern Text Field
+![Regex Pattern Text Field — Real-time inline regex highlighting & typed callbacks for Flutter](https://raw.githubusercontent.com/pablostefan/regex_pattern_text_field/master/readme_contents/hero_banner.png)
 
-**Real-time inline regex highlighting, typed metadata, and domain callbacks for Flutter `TextField`.**
+[![pub package](https://img.shields.io/pub/v/regex_pattern_text_field?style=flat-square&logo=dart&logoColor=white&color=0175C2)](https://pub.dev/packages/regex_pattern_text_field)
+[![pub points](https://img.shields.io/pub/points/regex_pattern_text_field?style=flat-square&color=22C55E)](https://pub.dev/packages/regex_pattern_text_field/score)
+[![CI](https://img.shields.io/github/actions/workflow/status/pablostefan/regex_pattern_text_field/ci.yml?branch=master&label=CI&logo=github&style=flat-square)](https://github.com/pablostefan/regex_pattern_text_field/actions/workflows/ci.yml)
+[![Flutter](https://img.shields.io/badge/Flutter-%3E%3D3.44.0-02569B?style=flat-square&logo=flutter&logoColor=white)](https://flutter.dev)
+[![License: MIT](https://img.shields.io/badge/License-MIT-6366F1?style=flat-square)](https://github.com/pablostefan/regex_pattern_text_field/blob/master/LICENSE)
 
-[![CI](https://github.com/pablostefan/regex_pattern_text_field/actions/workflows/ci.yml/badge.svg)](https://github.com/pablostefan/regex_pattern_text_field/actions/workflows/ci.yml)
-[![pub package](https://img.shields.io/pub/v/regex_pattern_text_field.svg)](https://pub.dev/packages/regex_pattern_text_field)
-[![pub points](https://img.shields.io/pub/points/regex_pattern_text_field)](https://pub.dev/packages/regex_pattern_text_field)
-[![Flutter](https://img.shields.io/badge/Flutter-%3E%3D3.44.0-02569B?logo=flutter&logoColor=white)](https://flutter.dev)
-[![Dart](https://img.shields.io/badge/Dart-%5E3.12.0-0175C2?logo=dart&logoColor=white)](https://dart.dev)
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-
-[🇧🇷 Português (Brasil)](README.pt-BR.md) •
+[🇧🇷 Português (Brasil)](https://github.com/pablostefan/regex_pattern_text_field/blob/master/README.pt-BR.md) •
 [Features](#features) •
 [Quick Start](#quick-start) •
-[Built-in Patterns](#built-in-patterns) •
+[Patterns](#built-in-patterns) •
 [Recipes](#practical-recipes) •
 [API](#api-reference) •
 [Migration](#migrating-from-1x-to-20)
 
-![RegexPatternTextField Material 3 preview showing real-time highlighted mentions, emails, URLs, hashtags, dates, and custom tokens](readme_contents/regex_pattern_text_field_image.png)
+![RegexPatternTextField Material 3 preview showing real-time highlighted mentions, emails, URLs, hashtags, dates, and custom tokens](https://raw.githubusercontent.com/pablostefan/regex_pattern_text_field/master/readme_contents/regex_pattern_text_field_image.png)
 
 </div>
 
----
-
 ## Features
 
-Highlighting inline tokens inside a Flutter `TextField` usually means subclassing `TextEditingController.buildTextSpan`, resolving overlapping matches by hand, preserving IME composing underlines, and duplicating regex logic inside listeners. `RegexPatternTextField` handles all of it in a familiar drop-in widget:
+A drop-in `TextField` widget and `TextEditingController` that style regex matches as the user types without boilerplate `TextSpan` splitting:
 
-- **Drop-in `TextField` ergonomics** — supports standard `TextField` properties (`decoration`, `focusNode`, `inputFormatters`, `selectAllOnFocus`, `enableInlinePrediction`, `hintLocales`, and more) backed by Flutter's standalone [`material_ui`](https://pub.dev/packages/material_ui).
-- **Typed rule metadata (`<T>`)** — attach enums, strings, or domain objects to each `RegexPatternTextStyle<T>` so callbacks tell you *which* rule matched, not just the raw substring.
-- **Per-rule regex flags & cached spans** — `caseSensitive`, `multiLine`, `dotAll`, and `unicode` are compiled and evaluated per rule, with non-overlapping left-to-right resolution and IME `withComposing` decoration support.
-- **Accurate cursor & aggregate callbacks** — `onMatch` delivers exact full-text `start`/`end` offsets at the cursor, `onNonMatch` surfaces unmatched tokens, and `onChanged`/`onSubmitted` emit the full match list.
-- **Standalone controller** — use `RegexPatternTextEditingController` directly with any `TextField` or `TextFormField`; it imports only `package:flutter/widgets.dart`.
-
----
+- 🎨 **Familiar `TextField` API** — forwards standard Material 3 props, backed by Flutter's standalone [`material_ui`](https://pub.dev/packages/material_ui).
+- 🏷️ **Typed rule metadata (`<T>`)** — attach enums, strings, or models to each rule so callbacks know *which* rule matched.
+- ⚙️ **Per-rule regex flags** — `caseSensitive`, `multiLine`, `dotAll`, and `unicode` are evaluated per rule with cached, non-overlapping spans.
+- 🎯 **Accurate cursor & aggregate callbacks** — `onMatch` delivers full-text `start`/`end` offsets; `onChanged` and `onSubmitted` emit all active matches.
+- ⚡ **IME & composing safe** — preserves keyboard composing underlines (`withComposing`) across styled and unstyled segments.
+- 🧩 **Standalone controller** — `RegexPatternTextEditingController` depends only on `package:flutter/widgets.dart` and works in any `TextField` or `TextFormField`.
 
 ## Compatibility
 
-| Package version | Material import | Dart SDK | Flutter SDK |
+| Package | Material library | Dart SDK | Flutter SDK |
 |---|---|---|---|
-| **`^2.0.0`** (recommended) | `package:material_ui/material_ui.dart` | `^3.12.0` | `>=3.44.0` (verified on `3.50.0`) |
-| `^1.1.0` (legacy) | `package:flutter/material.dart` | `>=3.8.0 <4.0.0` | `>=3.35.0` |
+| **`^2.0.1`** | `package:material_ui/material_ui.dart` | `^3.12.0` | `>=3.44.0` (tested `3.50.0`) |
+| `^1.1.0` | `package:flutter/material.dart` | `>=3.8.0 <4.0.0` | `>=3.35.0` |
 
 > **Still using `package:flutter/material.dart`?** Keep `regex_pattern_text_field: ^1.1.0` until your app migrates to `material_ui`.
-
----
 
 ## Installation
 
@@ -54,15 +46,13 @@ Highlighting inline tokens inside a Flutter `TextField` usually means subclassin
 flutter pub add material_ui regex_pattern_text_field
 ```
 
-Or add both packages manually to your `pubspec.yaml`:
+Or add both packages to your `pubspec.yaml`:
 
 ```yaml
 dependencies:
   material_ui: ^1.0.0
-  regex_pattern_text_field: ^2.0.0
+  regex_pattern_text_field: ^2.0.1
 ```
-
----
 
 ## Quick Start
 
@@ -95,7 +85,7 @@ class _ComposerFieldState extends State<ComposerField> {
       decoration: const InputDecoration(
         border: OutlineInputBorder(),
         labelText: 'Message & inline patterns',
-        hintText: 'Try @alice, #flutter, user@mail.com, https://flutter.dev, %priority',
+        hintText: 'Try @alice, #flutter, alice@flutter.dev, https://flutter.dev, %priority',
       ),
       regexPatternStyles: const [
         RegexPatternTextStyle<String>(
@@ -141,20 +131,18 @@ final controller = RegexPatternTextEditingController(
 
 </details>
 
----
-
 ## Built-in Patterns
 
-When `defaultRegexPatternStyles` is `true` (the default on `RegexPatternTextField`), four patterns from `RegexPatternType` are enabled automatically after your custom `regexPatternStyles`:
+When `defaultRegexPatternStyles` is `true` (default on `RegexPatternTextField`), four patterns from `RegexPatternType` are enabled after your custom rules:
 
-| Type (`RegexPatternType`) | Example match | Default style |
+| Type (`RegexPatternType`) | Example | Default style |
 |---|---|---|
 | `RegexPatternType.email` | `alice@flutter.dev` | Bold `Colors.blueGrey` |
 | `RegexPatternType.url` | `https://flutter.dev` | Underlined `Colors.blue` |
 | `RegexPatternType.hashtag` | `#flutter` | Bold `Colors.blueAccent` |
 | `RegexPatternType.mention` | `@alice` | Bold `Colors.cyan` |
 
-`RegexPatternHelper` also exports ready-to-use pattern strings for common domains:
+`RegexPatternHelper` also exports ready-to-use regex strings for common formats:
 
 | Constant | Matches | Example |
 |---|---|---|
@@ -164,8 +152,6 @@ When `defaultRegexPatternStyles` is `true` (the default on `RegexPatternTextFiel
 | `RegexPatternHelper.twitter` | Prefixed Twitter/X handles | `tw: @flutterdev` |
 | `RegexPatternHelper.facebook` | Prefixed Facebook handles | `fb: @flutterdev` |
 | `RegexPatternHelper.instagram` | Prefixed Instagram handles | `insta: @flutterdev` |
-
----
 
 ## Practical Recipes
 
@@ -232,19 +218,17 @@ void applyMentionSuggestion(
 }
 ```
 
----
-
 ## API Reference
 
 ### Core types
 
 | Symbol | Role |
 |---|---|
-| `RegexPatternTextField` | Drop-in `TextField` widget with inline highlighting, reactive prop/controller updates, and lifecycle management |
+| `RegexPatternTextField` | Drop-in `TextField` widget with inline highlighting and lifecycle handling |
 | `RegexPatternTextEditingController` | `TextEditingController` exposing `regexPatternMatchedList`, `regexPatternStyles`, `onMatch`, and `onNonMatch` |
-| `RegexPatternTextStyle<T>` | Immutable rule pairing `regexPattern`, `textStyle`, typed `<T>` payload, and `caseSensitive` / `multiLine` / `dotAll` / `unicode` flags |
+| `RegexPatternTextStyle<T>` | Immutable rule pairing `regexPattern`, `textStyle`, typed `<T>` payload, and regex flags |
 | `RegexPatternMatched<T>` | Immutable match payload containing `text`, `start`, `end`, `pattern`, and `type` |
-| `RegexPatternHelper` | Static collection of ready-to-use regex strings (`email`, `url`, `hashtag`, `mention`, `github`, `dateTime`, `phone`, social handles) |
+| `RegexPatternHelper` | Static collection of ready-to-use regex strings (`email`, `url`, `hashtag`, `mention`, `github`, `dateTime`, `phone`, social) |
 | `RegexPatternType` | Enum of the four built-in default rules (`email`, `url`, `hashtag`, `mention`) |
 
 ### Callbacks
@@ -256,8 +240,6 @@ void applyMentionSuggestion(
 | `onChanged` | `void Function(List<RegexPatternMatched<Object?>> matches, String text)` | On every user edit, with all active non-overlapping matches |
 | `onSubmitted` | `void Function(List<RegexPatternMatched<Object?>> matches, String text)` | When editing is submitted, with all active non-overlapping matches |
 
----
-
 ## Migrating from 1.x to 2.0
 
 1. **Migrate to `material_ui`** in your app:
@@ -265,11 +247,9 @@ void applyMentionSuggestion(
    flutter pub add material_ui
    dart fix --apply --code=migrate_design_widgets
    ```
-2. **Update `regex_pattern_text_field`** in `pubspec.yaml` to `^2.0.0` (requires Dart `^3.12.0` / Flutter `>=3.44.0`).
-3. **Check `caseSensitive` / `multiLine` rules**: v2.0 evaluates each `RegexPatternTextStyle` using its own flags instead of merging all rules into a single `caseSensitive: false, multiLine: true` pattern.
+2. **Update `regex_pattern_text_field`** in `pubspec.yaml` to `^2.0.1` (requires Dart `^3.12.0` / Flutter `>=3.44.0`).
+3. **Check `caseSensitive` / `multiLine` rules**: v2.x evaluates each `RegexPatternTextStyle` using its own flags instead of merging all rules into a single `caseSensitive: false, multiLine: true` pattern.
 4. **Update `onMatch` offset consumers**: `model.start` and `model.end` now reflect full-text indices after `controller.value` is updated (no longer token-relative `0..len`).
-
----
 
 ## Example & Tests
 
@@ -282,23 +262,21 @@ flutter run
 flutter test
 ```
 
-The [example app](example/lib/main.dart) demonstrates toggling built-in patterns at runtime, combining custom rules (`github`, `dateTime`, `phone`, social handles, `%custom`), and inspecting live `RegexPatternMatched` ranges.
+The [example app](https://github.com/pablostefan/regex_pattern_text_field/blob/master/example/lib/main.dart) demonstrates toggling built-in patterns at runtime, combining custom rules (`github`, `dateTime`, `phone`, social handles, `%custom`), and inspecting live `RegexPatternMatched` ranges.
 
 <details>
 <summary><strong>Automated Publish (Maintainers)</strong></summary>
 
 1. In pub.dev package settings, enable **Publishing from GitHub Actions**.
-2. Tag and push a release (`vX.Y.Z`) to trigger [`.github/workflows/publish.yml`](.github/workflows/publish.yml):
+2. Tag and push a release (`vX.Y.Z`) to trigger [`.github/workflows/publish.yml`](https://github.com/pablostefan/regex_pattern_text_field/blob/master/.github/workflows/publish.yml):
 
 ```bash
-git tag v2.0.0
-git push origin v2.0.0
+git tag v2.0.1
+git push origin v2.0.1
 ```
 
 </details>
 
----
-
 ## License
 
-MIT License — see [LICENSE](LICENSE). Issues and pull requests are welcome at [pablostefan/regex_pattern_text_field](https://github.com/pablostefan/regex_pattern_text_field).
+MIT License — see [LICENSE](https://github.com/pablostefan/regex_pattern_text_field/blob/master/LICENSE). Issues and pull requests are welcome at [pablostefan/regex_pattern_text_field](https://github.com/pablostefan/regex_pattern_text_field).

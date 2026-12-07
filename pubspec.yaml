@@ -1,6 +1,6 @@
 name: regex_pattern_text_field
-description: A custom text editing controller that applies styles to matched patterns in a text field.
-version: 2.0.0
+description: Real-time inline regex highlighting for Flutter TextField with typed match metadata, per-rule regex flags, and cursor/change callbacks.
+version: 2.0.1
 homepage: https://github.com/pablostefan/regex_pattern_text_field
 repository: https://github.com/pablostefan/regex_pattern_text_field
 issue_tracker: https://github.com/pablostefan/regex_pattern_text_field/issues
@@ -10,6 +10,9 @@ topics:
   - text-highlighting
   - mention
   - flutter
+screenshots:
+  - description: 'Real-time inline regex highlighting with typed match chips and onMatch callback preview.'
+    path: readme_contents/regex_pattern_text_field_image.png
 
 environment:
   sdk: ^3.12.0

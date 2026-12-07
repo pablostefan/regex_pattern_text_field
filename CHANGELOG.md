@@ -1,3 +1,9 @@
+## [2.0.1] - 2026-12-06
+### Changed
+- Redesigned `README.md` and `README.pt-BR.md` for pub.dev and GitHub with a branded hero banner, uniform badges, and improved table/section layout.
+- Switched README images and repository links to absolute GitHub URLs so they render properly on pub.dev.
+- Refined package description and added `screenshots` metadata in `pubspec.yaml`.
+
 ## [2.0.0] - 2026-12-06
 ### Breaking Changes
 - Migrated from deprecated `package:flutter/material.dart` to standalone `package:material_ui/material_ui.dart` (required for Flutter 3.50+ and clean static analysis). Projects still importing `package:flutter/material.dart` should stay on `regex_pattern_text_field: ^1.1.0`.
