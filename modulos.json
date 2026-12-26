@@ -1,0 +1,34 @@
+{
+  "modulos": {
+    "pacote": {
+      "pasta": "lib/regex_pattern_text_field.dart",
+      "esconde": "o que o pacote oferece para fora",
+      "pode_usar": ["controllers", "helpers", "models", "widgets"]
+    },
+    "widgets": {
+      "pasta": "lib/widgets",
+      "esconde": "o campo de texto",
+      "pode_usar": ["controllers", "models"]
+    },
+    "controllers": {
+      "pasta": "lib/controllers",
+      "esconde": "estado do texto e destaque dos trechos",
+      "pode_usar": ["helpers", "models"]
+    },
+    "helpers": {
+      "pasta": "lib/helpers",
+      "esconde": "expressões regulares prontas e escolha do estilo",
+      "pode_usar": ["models"]
+    },
+    "models": {
+      "pasta": "lib/models",
+      "esconde": "formato do trecho encontrado e do estilo",
+      "pode_usar": []
+    },
+    "example": {
+      "pasta": "example",
+      "esconde": "app de demonstração",
+      "pode_usar": ["pacote"]
+    }
+  }
+}
