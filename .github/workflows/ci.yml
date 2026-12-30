@@ -35,6 +35,12 @@ jobs:
       - name: Run package tests
         run: flutter test
 
+      # Nota atual: 160/160. A folga de 10 evita falhar por uma versão nova de dependência.
+      - name: Check pub.dev score (pana)
+        run: |
+          dart pub global activate pana 0.23.20
+          dart pub global run pana --no-warning --flutter-sdk "$FLUTTER_ROOT" --exit-code-threshold 10 .
+
       - name: Install dependencies (example)
         run: flutter pub get
         working-directory: example
