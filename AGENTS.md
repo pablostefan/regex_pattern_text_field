@@ -13,3 +13,4 @@ Pacote Flutter publicado no pub.dev: campo de texto que destaca trechos por expr
 ## Comandos
 - Testes: `flutter test`
 - Análise: `flutter analyze`
+- Nota do pub.dev (a CI exige 150 ou mais): `dart pub global run pana`
